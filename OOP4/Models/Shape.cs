@@ -1,11 +1,7 @@
 ﻿using Avalonia;
 using Avalonia.Media;
+
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Globalization;
-using System.Runtime.CompilerServices;
-using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace OOP4.Models;
 
@@ -22,7 +18,7 @@ public abstract partial class Shape(int x, int y, int width = 40, int height = 4
 	public int Height { get; set; } = height;
 	public int Width { get; set; } = width;
 
-	public bool IsSelected { get; set; } = false;
+	public bool IsSelected { get; set; }
 
 	public IBrush FillColor { get; set; } = fillColor ?? Brushes.MediumAquamarine;
 	public IBrush BorderColor { get; set; } = borderColor ?? Brushes.Blue;
@@ -42,7 +38,7 @@ public abstract partial class Shape(int x, int y, int width = 40, int height = 4
 
 	public bool HitTest(Point point)
 	{
-		return new Rect(X - 5, Y - 5, Width + 10, Height + 10).Contains(point) && HitTestBounds(point);
+		return HitTestBounds(point);
 	}
 
 	public abstract bool HitTestBounds(Point point);
@@ -53,21 +49,12 @@ public abstract partial class Shape(int x, int y, int width = 40, int height = 4
 		Y = (int)Math.Clamp(Y + dy, 0, Math.Max(0, area.Height - Height));
 	}
 
-	public void Resize(int factor, Size area)
-	{
-		ResizeBy(Width * (factor - 1), Height * (factor - 1), area);
-	}
-
 	public virtual void ResizeBy(int widthDelta, int heightDelta, Size area)
 	{
-		int width = (int)Math.Clamp(Width + widthDelta, 12, Math.Max(12, area.Width - X));
-		int height = (int)Math.Clamp(Height + heightDelta, 12, Math.Max(12, area.Height - Y));
+		int width = (int)Math.Clamp(Width + widthDelta, MinWidth, Math.Max(MaxWidth, area.Width - X));
+		int height = (int)Math.Clamp(Height + heightDelta, MinHeight, Math.Max(MaxHeight, area.Height - Y));
 
 		Width = Math.Clamp(width, MinWidth, MaxWidth);
 		Height = Math.Clamp(height, MinHeight, MaxHeight);
-
-		NormalizeGeometry();
 	}
-
-	protected virtual void NormalizeGeometry() { }
 }

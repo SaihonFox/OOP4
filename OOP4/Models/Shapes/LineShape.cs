@@ -5,7 +5,7 @@ using System;
 
 namespace OOP4.Models.Shapes;
 
-public class LineShape(int x, int y, int width = 60, int height = 1, IBrush? borderColor = null) : Shape(x, y, width, height, borderColor: borderColor)
+public class LineShape(int x, int y, int width = 60, IBrush? borderColor = null) : Shape(x, y, width, 1, borderColor: borderColor)
 {
 	public override Rect Bounds => new Rect(X - 5, Y - 5, Math.Clamp(Width + 10, MinWidth, MaxWidth), Math.Clamp(Height + 10, 1, MaxHeight));
 

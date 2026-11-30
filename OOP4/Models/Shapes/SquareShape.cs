@@ -21,6 +21,7 @@ public class SquareShape(int x, int y, int width = 40, int height = 40, IBrush? 
 	public override void ResizeBy(int widthDelta, int heightDelta, Size area)
 	{
 		int delta = widthDelta == 0 ? heightDelta : widthDelta;
-		Width = Height = Math.Clamp(Width + delta, MinWidth, MaxWidth);
+		int size = (int)Math.Clamp(Width + delta, MinWidth, Math.Max(20, area.Width - X));
+		Width = Height = Math.Clamp(size, MinWidth, MaxWidth);
 	}
 }

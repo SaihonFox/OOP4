@@ -158,7 +158,7 @@ public partial class MainViewModel : ViewModelBase
 			EChoose.Ellipse => new EllipseShape(x, y, 60, height, new SolidColorBrush(DefaultColorFill), new SolidColorBrush(DefaultColorBorder)),
 			EChoose.Square => new SquareShape(x, y, width, height, new SolidColorBrush(DefaultColorFill), new SolidColorBrush(DefaultColorBorder)),
 			EChoose.Rectangle => new RectangleShape(x, y, 60, height, new SolidColorBrush(DefaultColorFill), new SolidColorBrush(DefaultColorBorder)),
-			EChoose.Line => new LineShape((int)Math.Clamp(point.X - 60 / 2, 0, Math.Max(0, _canvasSize.Width - 60)), (int)Math.Clamp(point.Y - 1 / 2, 0, Math.Max(0, _canvasSize.Height - height)), 60, 1, new SolidColorBrush(DefaultColorBorder)),
+			EChoose.Line => new LineShape((int)Math.Clamp(point.X - 60 / 2, 0, Math.Max(0, _canvasSize.Width - 60)), (int)Math.Clamp(point.Y - 1 / 2, 0, Math.Max(0, _canvasSize.Height - height)), 60, new SolidColorBrush(DefaultColorBorder)),
 			_ => throw new NotImplementedException(),
 		};
 		_storage.Add(shape);
