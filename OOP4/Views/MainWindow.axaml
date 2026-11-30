@@ -1,21 +1,109 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
-		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-		xmlns:vm="using:OOP4.ViewModels"
-		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-		mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-		WindowStartupLocation="CenterScreen"
-		x:Class="OOP4.Views.MainWindow"
-		x:DataType="vm:MainViewModel"
-		Icon="/Assets/avalonia-logo.ico"
-		Title="OOP4">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:OOP4.ViewModels"
+        xmlns:view="using:OOP4.Views"
+        xmlns:model="using:OOP4.Models"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="650"
+        MinWidth="600" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        x:Class="OOP4.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        KeyDown="Window_KeyDown"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="OOP4">
 
-	<Design.DataContext>
-		<vm:MainViewModel />
-	</Design.DataContext>
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
 
-	<Grid>
-		<Button Content="Privet" HorizontalAlignment="Center" />
-	</Grid>
+    <Window.Styles>
+        <Style Selector="Separator">
+            <Setter Property="CornerRadius" Value="100" />
+        </Style>
+    </Window.Styles>
+
+    <Grid ColumnDefinitions="auto,*,auto" ColumnSpacing="2">
+        <Border Grid.Column="0" Background="#F5F5F5" CornerRadius="12" Padding="4" MaxWidth="250">
+            <Grid RowDefinitions="auto,*">
+                <StackPanel Grid.Row="0" Orientation="Vertical">
+                    <StackPanel.Styles>
+                        <Style Selector="RadioButton">
+                            <Setter Property="FontSize" Value="18" />
+                        </Style>
+                    </StackPanel.Styles>
+                    <RadioButton Content="Выбор" GroupName="ChooseShape"
+                                 IsChecked="{CompiledBinding IsChoose, Mode=OneWay}"
+                                 Command="{CompiledBinding ChooseToolCommand}" CommandParameter="choose" />
+                    <RadioButton Content="Круг" GroupName="ChooseShape"
+                                 IsChecked="{CompiledBinding IsCircle, Mode=OneWay}"
+                                 Command="{CompiledBinding ChooseToolCommand}" CommandParameter="circle" />
+                    <RadioButton Content="Эллипс" GroupName="ChooseShape"
+                                 IsChecked="{CompiledBinding IsEllipse, Mode=OneWay}"
+                                 Command="{CompiledBinding ChooseToolCommand}" CommandParameter="ellipse" />
+                    <RadioButton Content="Квадрат" GroupName="ChooseShape"
+                                 IsChecked="{CompiledBinding IsSquare, Mode=OneWay}"
+                                 Command="{CompiledBinding ChooseToolCommand}" CommandParameter="square" />
+                    <RadioButton Content="Прямоугольник" GroupName="ChooseShape"
+                                 IsChecked="{CompiledBinding IsRectangle, Mode=OneWay}"
+                                 Command="{CompiledBinding ChooseToolCommand}" CommandParameter="rectangle" />
+                    <RadioButton Content="Отрезок" GroupName="ChooseShape"
+                                 IsChecked="{CompiledBinding IsLine, Mode=OneWay}"
+                                 Command="{CompiledBinding ChooseToolCommand}" CommandParameter="line" />
+
+                    <Separator HorizontalAlignment="Stretch" Margin="0,5" />
+
+                    <TextBlock Text="Цвет по умолчанию" HorizontalAlignment="Center" />
+                    <TextBlock Text="Внутри" />
+                    <ColorPicker Name="DefaultColorPickerFill" Color="{CompiledBinding DefaultColorFill, Mode=TwoWay}"
+                                 HorizontalAlignment="Stretch" />
+                    <TextBlock Text="Бордер" />
+                    <ColorPicker Name="DefaultColorPickerBorder"
+                                 Color="{CompiledBinding DefaultColorBorder, Mode=TwoWay}"
+                                 HorizontalAlignment="Stretch" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Orientation="Vertical" VerticalAlignment="Bottom">
+                    <TextBlock Text="{CompiledBinding SelectedItemPos}" />
+                    <TextBlock Text="{CompiledBinding SelectedItemSize}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Column="1" ClipToBounds="True">
+            <view:MyCanvas Name="Canvas" Focusable="True" />
+        </Border>
+
+        <Border Grid.Column="2" Background="#F5F5F5" CornerRadius="12" Padding="4" MaxWidth="250">
+            <Grid RowDefinitions="auto,auto,auto,*,auto,*">
+                <Grid Grid.Row="0" ColumnDefinitions="*,*" Margin="0,0,0,0">
+                    <Button Grid.Column="0" Content="Выбрать все" Command="{CompiledBinding SelectAllCommand}" />
+                    <Button Grid.Column="1" Content="Убрать все" Command="{CompiledBinding ClearCanvasCommand}" />
+                </Grid>
+                <Separator Grid.Row="1" CornerRadius="100" HorizontalAlignment="Stretch" Margin="0,5" />
+                <TextBlock Grid.Row="2" Text="{CompiledBinding SelectedItemsText}" FontSize="14"
+                           HorizontalAlignment="Center" />
+
+                <Separator Grid.Row="4" CornerRadius="100" HorizontalAlignment="Stretch" />
+
+                <StackPanel Grid.Row="5" Orientation="Vertical" Spacing="5">
+                    <TextBlock Text="Цвет выбранных элемента/ов" TextWrapping="Wrap" />
+                    <TextBlock Text="Внутри" />
+                    <ColorPicker Name="SelectedColorPickerFill" HorizontalAlignment="Stretch" />
+                    <TextBlock Text="Бордер" />
+                    <ColorPicker Name="SelectedColorPickerBorder" HorizontalAlignment="Stretch" />
+                    <Button Content="Применить" Command="{CompiledBinding ChangeColorSelectedCommand}"
+                            HorizontalAlignment="Center">
+                        <Button.CommandParameter>
+                            <MultiBinding StringFormat="{}{0};{1}">
+                                <Binding ElementName="SelectedColorPickerFill" Path="Color" />
+                                <Binding ElementName="SelectedColorPickerBorder" Path="Color" />
+                            </MultiBinding>
+                        </Button.CommandParameter>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
 
 </Window>
