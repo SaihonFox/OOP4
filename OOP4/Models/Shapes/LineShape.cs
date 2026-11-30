@@ -22,6 +22,8 @@ public class LineShape(int x, int y, int width = 60, IBrush? borderColor = null)
 
 	public override void ResizeBy(int widthDelta, int heightDelta, Size area)
 	{
-		Width = Math.Clamp(Width + widthDelta, MinWidth, MaxWidth);
+		int delta = widthDelta == 0 ? heightDelta : widthDelta;
+		int size = (int)Math.Clamp(Width + delta, MinWidth, Math.Max(20, area.Width - X));
+		Width = Math.Clamp(size, MinWidth, MaxWidth);
 	}
 }
