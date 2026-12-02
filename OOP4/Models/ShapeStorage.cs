@@ -14,7 +14,7 @@ public class ShapeStorage
 
 	public int Count => _items.Count;
 
-	public IReadOnlyList<Shape> SelectedItems => [.. _items.Where(s => s.IsSelected)];
+	public IReadOnlyList<Shape> SelectedItems => [.._items.Where(s => s.IsSelected)];
 	public int SelectedCount => _items.Count(s => s.IsSelected);
 
 	public void Add(Shape shape)
@@ -52,7 +52,7 @@ public class ShapeStorage
 		var right = selected.Max(shape => shape.Bounds.Right);
 		var bottom = selected.Max(shape => shape.Bounds.Bottom);
 
-		dx = (int)Math.Clamp(dx, -left, Math.Max(-left, area.Width - right));
+		dx = (int)Math.Clamp(dx, area.Width - left, Math.Max(-left, area.Width - right));
 		dy = (int)Math.Clamp(dy, -top, Math.Max(-top, area.Height - bottom));
 
 		foreach (var shape in selected)

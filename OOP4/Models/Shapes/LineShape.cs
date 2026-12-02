@@ -11,7 +11,7 @@ public class LineShape(int x, int y, int width = 60, IBrush? borderColor = null)
 
 	public override void Draw(DrawingContext context)
 	{
-		context.DrawLine(new Pen(BorderColor), new Point(X, Y + Height / 2), new Point(X + Width, Y + Height / 2));
+		context.DrawLine(new Pen(BorderColor), new Point(X, Y), new Point(X + Width, Y));
 		DrawSelection(context);
 	}
 
